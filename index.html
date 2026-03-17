@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Financial Manager · Privacy & Terms</title>
+    <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+          background: #f9fafc;
+          color: #1e293b;
+          line-height: 1.6;
+          padding: 2rem 1rem;
+        }
+
+        .container {
+          max-width: 1000px;
+          margin: 0 auto;
+          background: white;
+          border-radius: 2rem;
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+          overflow: hidden;
+        }
+
+        .header {
+          background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
+          padding: 2rem 2rem 1.5rem;
+          color: white;
+        }
+
+        .header h1 {
+          font-size: 2.2rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          margin-bottom: 0.25rem;
+        }
+
+        .header p {
+          font-size: 1.1rem;
+          opacity: 0.9;
+          margin-bottom: 1.5rem;
+        }
+
+        .lang-switcher {
+          display: flex;
+          gap: 0.75rem;
+          flex-wrap: wrap;
+        }
+
+        .lang-btn {
+          background: rgba(255, 255, 255, 0.2);
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          color: white;
+          padding: 0.6rem 1.4rem;
+          border-radius: 40px;
+          font-weight: 500;
+          font-size: 1rem;
+          cursor: pointer;
+          transition: all 0.2s;
+          box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .lang-btn:hover {
+          background: rgba(255, 255, 255, 0.3);
+          transform: translateY(-2px);
+        }
+
+        .lang-btn.active {
+          background: white;
+          color: #0d9488;
+          border-color: white;
+          font-weight: 600;
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+
+        .content {
+          padding: 2.5rem 2rem;
+        }
+
+        .section {
+          margin-bottom: 3rem;
+        }
+
+        .section:last-child {
+          margin-bottom: 0;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+          font-weight: 700;
+          color: #0f172a;
+          border-bottom: 4px solid #0d9488;
+          padding-bottom: 0.5rem;
+          margin-bottom: 2rem;
+          display: inline-block;
+        }
+
+        .subsection-title {
+          font-size: 1.4rem;
+          font-weight: 600;
+          color: #334155;
+          margin: 1.8rem 0 1rem;
+        }
+
+        .card {
+          background: #f8fafc;
+          border-radius: 1.5rem;
+          padding: 1.8rem;
+          margin-bottom: 2rem;
+          border: 1px solid #e2e8f0;
+          transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+          box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: #0f172a;
+          margin-bottom: 1rem;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        .card h3::before {
+          content: "•";
+          color: #0d9488;
+          font-size: 2rem;
+          line-height: 0;
+        }
+
+        .card ul, .card p {
+          color: #334155;
+          margin-left: 1.2rem;
+        }
+
+        .card li {
+          margin-bottom: 0.5rem;
+        }
+
+        .contact-card {
+          background: #ecfdf5;
+          border-left: 6px solid #0d9488;
+          padding: 1.5rem 2rem;
+          border-radius: 1.5rem;
+          margin: 2rem 0;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 2rem;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+        }
+
+        .contact-item {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        .contact-item span {
+          font-size: 2rem;
+        }
+
+        .contact-item a {
+          color: #0d9488;
+          font-weight: 500;
+          text-decoration: none;
+          border-bottom: 1px dotted #0d9488;
+        }
+
+        .contact-item a:hover {
+          color: #065f46;
+        }
+
+        .legal-note {
+          background: #fffbeb;
+          border-left: 6px solid #f59e0b;
+          padding: 1.2rem 1.8rem;
+          border-radius: 1rem;
+          font-style: italic;
+          color: #422006;
+          margin: 2rem 0;
+        }
+
+        .footer {
+          background: #0d9488;
+          padding: 1.5rem 2rem;
+          text-align: center;
+          color: white;
+          font-size: 0.95rem;
+        }
+
+        .footer a {
+          color: #fcd34d;
+          text-decoration: none;
+          font-weight: 500;
+        }
+
+        .footer a:hover {
+          text-decoration: underline;
+        }
+
+        html[dir="rtl"] .card h3::before {
+          content: "•";
+          margin-left: 0.5rem;
+          margin-right: 0;
+        }
+
+        html[dir="rtl"] .card ul,
+        html[dir="rtl"] .card p {
+          margin-right: 1.2rem;
+          margin-left: 0;
+        }
+
+        @media (max-width: 600px) {
+          .header h1 { font-size: 1.8rem; }
+          .content { padding: 1.5rem; }
+          .section-title { font-size: 1.5rem; }
+          .contact-card { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="mainContainer">
+    <div class="header">
+        <h1 id="mainTitle">Organization Financial Manager</h1>
+        <p id="mainSubtitle">Privacy Policy & Terms of Service</p>
+        <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="en">English</button>
+            <button class="lang-btn" data-lang="fa">فارسی</button>
+            <button class="lang-btn" data-lang="ps">پښتو</button>
+        </div>
+    </div>
+
+    <div class="content" id="contentArea"></div>
+
+    <div class="footer" id="footerText">
+        <div>© 2025 Nazari Technology Service. All rights reserved.</div>
+        <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+            <a href="mailto:khusraw_n@yahoo.com">khusraw_n@yahoo.com</a> ·
+            <a href="tel:+93796917029">+93 796 917 029</a> (WhatsApp)
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+      const translations = {
+        en: {
+          mainTitle: "Organization Financial Manager",
+          mainSubtitle: "Privacy Policy & Terms of Service",
+          footer: "© 2025 Nazari Technology Service. All rights reserved.",
+          contact: {
+            email: "khusraw_n@yahoo.com",
+            phone: "+93 796 917 029",
+            whatsapp: "+93796917029"
+          },
+          privacy: {
+            title: "Privacy Policy",
+            intro: "Your privacy is critically important to us. This policy describes in detail the data we collect, how we use it, and your rights.",
+            sections: [
+              {
+                title: "1. Data We Collect",
+                items: [
+                  "Account information: email, name, phone number, organization name (for owners).",
+                  "User profile data: your role within an organization (owner/member) and any information you add to your profile.",
+                  "Organization data: organization name, owner ID, creation timestamp, member count, and subscription details (plan type, status, trial dates, subscription dates, max members).",
+                  "Currency data: currency name, exchange rates (to AFN and USD), buy price, asset type (cash, jewelry, standards), and global balance. Each currency record includes timestamps and the user who created/updated it.",
+                  "Customer data: customer name, phone, email (optional), address (optional), and per‑currency statistics (give, get, balance). Also includes audit fields (createdBy, updatedBy, timestamps).",
+                  "Stock (inventory) data: barcode, category, item type, description, weight in grams, quantity, currency (optional), source, and audit fields.",
+                  "Transaction data: type (give, get, sold, purchased, returned), customer reference, currency, amount, weight (if applicable), conversion details, profit, description, date, and links to original transaction or stock barcode. All transactions store who created and last updated them.",
+                  "Usage data: interactions with the app, device information, and crash reports to improve our service."
+                ]
+              },
+              {
+                title: "2. How We Use Your Data",
+                items: [
+                  "To provide and maintain the Organization Financial Manager service.",
+                  "To enable multi‑user collaboration within your organization (data is shared among members of the same organization).",
+                  "To generate reports, balances, and insights based on the data you enter.",
+                  "To communicate with you about updates, security alerts, and support.",
+                  "To improve and personalize your experience.",
+                  "To ensure data integrity and audit trails via createdBy/updatedBy fields.",
+                  "To manage subscriptions, enforce plan limits (e.g., maximum number of members), and control access to features based on your subscription status."
+                ]
+              },
+              {
+                title: "3. Data Sharing and Disclosure",
+                items: [
+                  "We do not sell your personal data.",
+                  "Data is shared only within your organization (between members) as necessary for the service.",
+                  "We may share anonymous, aggregated statistics for analytical purposes.",
+                  "We may disclose information if required by law or to protect our legal rights."
+                ]
+              },
+              {
+                title: "4. Data Security",
+                items: [
+                  "We use encryption in transit (HTTPS) and at rest (Firestore encryption).",
+                  "Access to your data is restricted to authenticated users of your organization.",
+                  "We implement security best practices, but no system is 100% secure."
+                ]
+              },
+              {
+                title: "5. Your Rights",
+                items: [
+                  "You can access, correct, or delete your personal data by contacting your organization admin or us at khusraw_n@yahoo.com.",
+                  "You can export your data (contact us for assistance).",
+                  "You may withdraw consent at any time, but this may affect service functionality."
+                ]
+              },
+              {
+                title: "6. Children's Privacy",
+                items: [
+                  "Our service is not directed to individuals under 13. We do not knowingly collect data from children."
+                ]
+              },
+              {
+                title: "7. Changes to This Policy",
+                items: [
+                  "We may update this policy. We will notify you of significant changes via email or in‑app notice."
+                ]
+              },
+              {
+                title: "8. Contact Us",
+                items: [
+                  "If you have questions, contact us at khusraw_n@yahoo.com or via WhatsApp at +93796917029."
+                ]
+              }
+            ]
+          },
+          terms: {
+            title: "Terms & Conditions",
+            sections: [
+              {
+                title: "1. Acceptance of Terms",
+                items: [
+                  "By using Organization Financial Manager, you agree to be bound by these Terms. If you do not agree, please do not use the service."
+                ]
+              },
+              {
+                title: "2. Description of Service",
+                items: [
+                  "Organization Financial Manager is a financial tracking tool for organizations dealing with gold, jewellery, currencies, and customer balances. It allows owners and members to record transactions, manage inventory, and monitor assets. The app stores data in the cloud and provides multi‑user access within an organization. The service includes a one‑month free trial for new organizations, after which the account enters a limited mode (read‑only access to existing data, with most write operations disabled) until a paid subscription is activated."
+                ]
+              },
+              {
+                title: "3. Subscriptions and Payments",
+                items: [
+                  "After the trial period, you must subscribe to either the Pro or Business plan to continue using all features.",
+                  "Pro Plan: Designed for single users or small teams. Includes up to [X] members, full transaction capabilities, inventory management, and reporting.",
+                  "Business Plan: For larger organizations. Includes up to [Y] members (or unlimited), advanced features, priority support, and additional customization options.",
+                  "Subscription fees are billed monthly (or annually) in advance. Payments are processed securely by third‑party payment providers (e.g., Stripe). We do not store your payment details.",
+                  "You may cancel your subscription at any time through the app or by contacting us. Upon cancellation, access will continue until the end of the current billing period, after which the account will revert to limited mode.",
+                  "No refunds or credits will be provided for partial months of service, or for unused time after cancellation."
+                ]
+              },
+              {
+                title: "4. Free Trial and Limited Mode",
+                items: [
+                  "New organizations receive a one‑month free trial from the date of creation. During the trial, all features are fully available.",
+                  "If a subscription is not purchased by the end of the trial, the organization will automatically switch to limited mode. In limited mode, you can view existing data but cannot add, edit, or delete any records. You cannot add new members.",
+                  "Limited mode is intended to allow you to export your data or decide to subscribe. Reactivation of the account requires an active subscription."
+                ]
+              },
+              {
+                title: "5. User Accounts and Organizations",
+                items: [
+                  "You must have a valid account to use the service. You are responsible for maintaining the security of your credentials.",
+                  "Organizations are created by owners. Members join via invitation or by signing up and being added by an owner.",
+                  "Data entered by members is accessible to all members of the same organization. Owners have administrative control (e.g., adding/removing members, transferring ownership, managing subscription).",
+                  "The number of members allowed depends on your subscription plan. Exceeding the limit will prevent new members from joining."
+                ]
+              },
+              {
+                title: "6. Acceptable Use",
+                items: [
+                  "You agree not to misuse the service (e.g., attempt to breach security, upload malicious content, infringe others' rights).",
+                  "You are responsible for the accuracy of the data you enter."
+                ]
+              },
+              {
+                title: "7. Intellectual Property",
+                items: [
+                  "The app, its code, and design are owned by Nazari Technology Service. You retain ownership of your business data."
+                ]
+              },
+              {
+                title: "8. Termination",
+                items: [
+                  "We may suspend or terminate your access if you violate these Terms. You may delete your account at any time; data may be retained as required by law.",
+                  "Upon termination for any reason, your access to the service will cease and your data may be deleted after a reasonable period, unless you have exported it."
+                ]
+              },
+              {
+                title: "9. Disclaimer of Warranties",
+                items: [
+                  "The service is provided 'as is' without warranties of any kind. We do not guarantee that it will be error‑free or uninterrupted."
+                ]
+              },
+              {
+                title: "10. Limitation of Liability",
+                items: [
+                  "To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, or consequential damages arising from your use of the service."
+                ]
+              },
+              {
+                title: "11. Governing Law",
+                items: [
+                  "These Terms are governed by the laws of Afghanistan, without regard to conflict of law principles."
+                ]
+              },
+              {
+                title: "12. Changes to Terms",
+                items: [
+                  "We may update these Terms. Continued use after changes constitutes acceptance."
+                ]
+              }
+            ]
+          }
+        },
+        fa: {
+          mainTitle: "مدیریت مالی سازمان",
+          mainSubtitle: "سیاست حفظ حریم خصوصی و شرایط استفاده",
+          footer: "© ۲۰۲۵ خدمات فناوری نظری. تمامی حقوق محفوظ است.",
+          contact: {
+            email: "khusraw_n@yahoo.com",
+            phone: "۹۳۷۹۶۹۱۷۰۲۹+",
+            whatsapp: "۹۳۷۹۶۹۱۷۰۲۹+"
+          },
+          privacy: {
+            title: "سیاست حفظ حریم خصوصی",
+            intro: "حریم خصوصی شما برای ما بسیار مهم است. این سیاست به طور کامل داده‌هایی را که جمع‌آوری می‌کنیم، نحوه استفاده و حقوق شما را شرح می‌دهد.",
+            sections: [
+              {
+                title: "۱. داده‌هایی که جمع‌آوری می‌کنیم",
+                items: [
+                  "اطلاعات حساب: ایمیل، نام، شماره تلفن، نام سازمان (برای مالکان).",
+                  "داده‌های پروفایل کاربر: نقش شما در سازمان (مالک/عضو) و اطلاعات اضافی پروفایل.",
+                  "داده‌های سازمان: نام سازمان، شناسه مالک، زمان ایجاد، تعداد اعضا و جزئیات اشتراک (نوع طرح، وضعیت، تاریخ‌های آزمایشی، تاریخ‌های اشتراک، حداکثر اعضا).",
+                  "داده‌های ارز: نام ارز، نرخ‌های تبدیل (به افغانی و دلار)، قیمت خرید، نوع دارایی (نقد، جواهرات، استاندارد) و موجودی کل. هر رکورد ارز شامل زمان‌ها و کاربر ایجاد/به‌روزرسانی‌کننده است.",
+                  "داده‌های مشتری: نام، تلفن، ایمیل (اختیاری)، آدرس (اختیاری) و آمار هر ارز (پرداخت، دریافت، مانده). همچنین فیلدهای حسابرسی (ایجادکننده، به‌روزرسانی‌کننده، زمان‌ها).",
+                  "داده‌های موجودی (انبار): بارکد، دسته‌بندی، نوع کالا، توضیحات، وزن (گرم)، تعداد، ارز (اختیاری)، منبع و فیلدهای حسابرسی.",
+                  "داده‌های تراکنش: نوع (پرداخت، دریافت، فروش، خرید، بازگشت)، ارجاع مشتری، ارز، مبلغ، وزن (در صورت وجود)، جزئیات تبدیل، سود، توضیحات، تاریخ و پیوند به تراکنش اصلی یا بارکد کالا. تمام تراکنش‌ها ایجادکننده و آخرین به‌روزرسانی‌کننده را ذخیره می‌کنند.",
+                  "داده‌های استفاده: تعاملات با برنامه، اطلاعات دستگاه و گزارش‌های خرابی برای بهبود خدمات."
+                ]
+              },
+              {
+                title: "۲. نحوه استفاده از داده‌های شما",
+                items: [
+                  "برای ارائه و حفظ سرویس مدیریت مالی سازمان.",
+                  "برای همکاری چند کاربره در سازمان شما (داده‌ها بین اعضای همان سازمان به اشتراک گذاشته می‌شود).",
+                  "برای تولید گزارش‌ها، مانده‌ها و بینش بر اساس داده‌های وارد شده.",
+                  "برای ارتباط با شما در مورد به‌روزرسانی‌ها، هشدارهای امنیتی و پشتیبانی.",
+                  "برای بهبود و شخصی‌سازی تجربه شما.",
+                  "برای تضمین یکپارچگی داده و مسیر حسابرسی از طریق فیلدهای createdBy/updatedBy.",
+                  "برای مدیریت اشتراک‌ها، اعمال محدودیت‌های طرح (مثلاً حداکثر تعداد اعضا) و کنترل دسترسی به ویژگی‌ها بر اساس وضعیت اشتراک شما."
+                ]
+              },
+              {
+                title: "۳. اشتراک‌گذاری و افشای داده‌ها",
+                items: [
+                  "ما داده‌های شخصی شما را نمی‌فروشیم.",
+                  "داده‌ها فقط در سازمان شما (بین اعضا) برای ضرورت سرویس به اشتراک گذاشته می‌شود.",
+                  "ممکن است آمار ناشناس و تجمیع‌شده را برای اهداف تحلیلی به اشتراک بگذاریم.",
+                  "در صورت الزام قانونی یا برای حفظ حقوق قانونی خود، ممکن است اطلاعات را افشا کنیم."
+                ]
+              },
+              {
+                title: "۴. امنیت داده‌ها",
+                items: [
+                  "ما از رمزگذاری در انتقال (HTTPS) و در ذخیره‌سازی (رمزگذاری Firestore) استفاده می‌کنیم.",
+                  "دسترسی به داده‌های شما محدود به کاربران احراز هویت شده سازمان شماست.",
+                  "ما بهترین شیوه‌های امنیتی را اجرا می‌کنیم، اما هیچ سیستمی ۱۰۰٪ ایمن نیست."
+                ]
+              },
+              {
+                title: "۵. حقوق شما",
+                items: [
+                  "می‌توانید داده‌های شخصی خود را با تماس با مدیر سازمان خود یا ما از طریق khusraw_n@yahoo.com مشاهده، تصحیح یا حذف کنید.",
+                  "می‌توانید داده‌های خود را صادر کنید (برای راهنمایی با ما تماس بگیرید).",
+                  "می‌توانید هر زمان رضایت خود را پس بگیرید، اما این ممکن است بر عملکرد سرویس تأثیر بگذارد."
+                ]
+              },
+              {
+                title: "۶. حریم خصوصی کودکان",
+                items: [
+                  "خدمات ما برای افراد زیر ۱۳ سال طراحی نشده است. ما آگاهانه داده‌های کودکان را جمع‌آوری نمی‌کنیم."
+                ]
+              },
+              {
+                title: "۷. تغییرات در این سیاست",
+                items: [
+                  "ممکن است این سیاست را به‌روز کنیم. تغییرات مهم را از طریق ایمیل یا اطلاعیه درون‌برنامه به شما اطلاع خواهیم داد."
+                ]
+              },
+              {
+                title: "۸. تماس با ما",
+                items: [
+                  "اگر سوالی دارید، از طریق khusraw_n@yahoo.com یا واتساپ به شماره ۹۳۷۹۶۹۱۷۰۲۹+ با ما تماس بگیرید."
+                ]
+              }
+            ]
+          },
+          terms: {
+            title: "شرایط و ضوابط",
+            sections: [
+              {
+                title: "۱. پذیرش شرایط",
+                items: [
+                  "با استفاده از مدیریت مالی سازمان، شما موافقت خود را با این شرایط اعلام می‌کنید. اگر موافق نیستید، لطفاً از سرویس استفاده نکنید."
+                ]
+              },
+              {
+                title: "۲. شرح خدمات",
+                items: [
+                  "مدیریت مالی سازمان یک ابزار ردیابی مالی برای سازمان‌هایی است که با طلا، جواهرات، ارزها و مانده مشتریان سروکار دارند. این ابزار به مالکان و اعضا اجازه می‌دهد تراکنش‌ها را ثبت، موجودی را مدیریت و دارایی‌ها را نظارت کنند. برنامه داده‌ها را در ابر ذخیره کرده و دسترسی چند کاربره درون یک سازمان فراهم می‌کند. این سرویس شامل یک ماه آزمایشی رایگان برای سازمان‌های جدید است که پس از آن حساب وارد حالت محدود (دسترسی فقط خواندنی به داده‌های موجود، با غیرفعال شدن بیشتر عملیات نوشتن) می‌شود تا زمانی که اشتراک پولی فعال شود."
+                ]
+              },
+              {
+                title: "۳. اشتراک‌ها و پرداخت‌ها",
+                items: [
+                  "پس از دوره آزمایشی، برای ادامه استفاده از تمام ویژگی‌ها باید طرح Pro یا Business را اشتراک کنید.",
+                  "طرح Pro: برای کاربران تکی یا تیم‌های کوچک طراحی شده است. شامل حداکثر [X] عضو، قابلیت کامل تراکنش‌ها، مدیریت موجودی و گزارش‌گیری.",
+                  "طرح Business: برای سازمان‌های بزرگتر. شامل حداکثر [Y] عضو (یا نامحدود)، ویژگی‌های پیشرفته، پشتیبانی اولویت‌دار و گزینه‌های سفارشی‌سازی اضافی.",
+                  "هزینه‌های اشتراک به صورت ماهانه (یا سالانه) پیش‌پرداخت می‌شود. پرداخت‌ها توسط ارائه‌دهندگان شخص ثالث (مانند Stripe) به طور امن پردازش می‌شوند. ما جزئیات پرداخت شما را ذخیره نمی‌کنیم.",
+                  "شما می‌توانید هر زمان از طریق برنامه یا تماس با ما اشتراک خود را لغو کنید. پس از لغو، دسترسی تا پایان دوره جاری ادامه می‌یابد و پس از آن حساب به حالت محدود بازمی‌گردد.",
+                  "هیچ گونه بازپرداخت یا اعتباری برای ماه‌های جزئی خدمات یا زمان استفاده نشده پس از لغو ارائه نخواهد شد."
+                ]
+              },
+              {
+                title: "۴. آزمایشی رایگان و حالت محدود",
+                items: [
+                  "سازمان‌های جدید یک ماه آزمایشی رایگان از تاریخ ایجاد دریافت می‌کنند. در طول آزمایشی، تمام ویژگی‌ها به طور کامل در دسترس است.",
+                  "اگر تا پایان دوره آزمایشی اشتراکی خریداری نشود، سازمان به طور خودکار به حالت محدود切换 می‌کند. در حالت محدود، می‌توانید داده‌های موجود را مشاهده کنید اما نمی‌توانید هیچ رکوردی اضافه، ویرایش یا حذف کنید. نمی‌توانید اعضای جدید اضافه کنید.",
+                  "حالت محدود به شما امکان می‌دهد داده‌های خود را صادر کنید یا تصمیم به اشتراک بگیرید. فعال‌سازی مجدد حساب نیازمند یک اشتراک فعال است."
+                ]
+              },
+              {
+                title: "۵. حساب‌های کاربری و سازمان‌ها",
+                items: [
+                  "برای استفاده از سرویس باید یک حساب معتبر داشته باشید. شما مسئول حفظ امنیت اعتبار خود هستید.",
+                  "سازمان‌ها توسط مالکان ایجاد می‌شوند. اعضا از طریق دعوت یا ثبت‌نام و اضافه شدن توسط مالک می‌پیوندند.",
+                  "داده‌های وارد شده توسط اعضا برای همه اعضای همان سازمان قابل دسترسی است. مالکان کنترل مدیریتی دارند (مثلاً افزودن/حذف اعضا، انتقال مالکیت، مدیریت اشتراک).",
+                  "تعداد اعضای مجاز به طرح اشتراک شما بستگی دارد. تجاوز از حد مجاز مانع پیوستن اعضای جدید می‌شود."
+                ]
+              },
+              {
+                title: "۶. استفاده قابل قبول",
+                items: [
+                  "شما موافقت می‌کنید از سرویس سوءاستفاده نکنید (مثلاً تلاش برای نفوذ امنیتی، بارگذاری محتوای مخرب، نقض حقوق دیگران).",
+                  "شما مسئول صحت داده‌هایی هستید که وارد می‌کنید."
+                ]
+              },
+              {
+                title: "۷. مالکیت فکری",
+                items: [
+                  "برنامه، کد و طراحی آن متعلق به خدمات فناوری نظری است. شما مالکیت داده‌های تجاری خود را حفظ می‌کنید."
+                ]
+              },
+              {
+                title: "۸. فسخ",
+                items: [
+                  "اگر این شرایط را نقض کنید، ممکن است دسترسی شما را معلق یا خاتمه دهیم. شما می‌توانید هر زمان حساب خود را حذف کنید؛ داده‌ها ممکن است طبق قانون حفظ شوند.",
+                  "پس از فسخ به هر دلیل، دسترسی شما به سرویس متوقف شده و داده‌های شما ممکن است پس از یک دوره معقول حذف شوند، مگر اینکه آنها را صادر کرده باشید."
+                ]
+              },
+              {
+                title: "۹. سلب ضمانت‌ها",
+                items: [
+                  "سرویس 'همان‌طور که هست' بدون هیچ گونه ضمانتی ارائه می‌شود. ما تضمین نمی‌کنیم که بدون خطا یا بدون وقفه باشد."
+                ]
+              },
+              {
+                title: "۱۰. محدودیت مسئولیت",
+                items: [
+                  "تا حداکثر میزان مجاز قانون، ما در قبال هیچ گونه خسارت غیرمستقیم، اتفاقی یا تبعی ناشی از استفاده شما از سرویس مسئول نیستیم."
+                ]
+              },
+              {
+                title: "۱۱. قانون حاکم",
+                items: [
+                  "این شرایط تابع قوانین افغانستان بدون توجه به اصول تعارض قوانین است."
+                ]
+              },
+              {
+                title: "۱۲. تغییرات در شرایط",
+                items: [
+                  "ممکن است این شرایط را به‌روز کنیم. ادامه استفاده پس از تغییرات به معنای پذیرش است."
+                ]
+              }
+            ]
+          }
+        },
+        ps: {
+          mainTitle: "د سازمان مالي مدیر",
+          mainSubtitle: "د خصوصیت د ساتنې پالیسي او د کارونې شرایط",
+          footer: "© ۲۰۲۵ نظري ټیکنالوژي خدمت. ټول حقونه خوندي دي.",
+          contact: {
+            email: "khusraw_n@yahoo.com",
+            phone: "۹۳۷۹۶۹۱۷۰۲۹+",
+            whatsapp: "۹۳۷۹۶۹۱۷۰۲۹+"
+          },
+          privacy: {
+            title: "د خصوصیت د ساتنې پالیسي",
+            intro: "ستاسو خصوصیت زموږ لپاره خورا مهم دی. دا پالیسي په تفصیل سره هغه معلومات بیانوي چې موږ راټولوو، څنګه یې کاروو، او ستاسو حقونه.",
+            sections: [
+              {
+                title: "۱. هغه معلومات چې موږ راټولوو",
+                items: [
+                  "د حساب معلومات: بریښنالیک، نوم، د تلیفون شمېره، د سازمان نوم (د مالکینو لپاره).",
+                  "د کارونکي پروفایل معلومات: ستاسو رول په سازمان کې (مالک/غړی) او هغه معلومات چې تاسو خپل پروفایل ته اضافه کوئ.",
+                  "د سازمان معلومات: د سازمان نوم، د مالک پېژند، د جوړېدو وخت، د غړو شمېر او د ګډون جزیات (د پلان ډول، حالت، ازمایښتي نیټې، د ګډون نیټې، اعظمي غړي).",
+                  "د اسعارو معلومات: د اسعارو نوم، د تبادلې نرخونه (افغانۍ او ډالر ته)، د خرید نرخ، د شتمنۍ ډول (نغد، زیورات، معیاري) او نړیوال بیلانس. د اسعارو هر ریکارډ وختونه او جوړونکی/تازه کوونکی کارونکی لري.",
+                  "د پیرودونکو معلومات: نوم، تلیفون، بریښنالیک (اختیاري)، پته (اختیاري) او د هر اسعارو احصایې (ورکول، ترلاسه کول، بیلانس). د حسابرسۍ ساحې (createdBy, updatedBy, وختونه) هم پکې دي.",
+                  "د موجودي (ذخیرې) معلومات: بارکوډ، کټګوري، د توکي ډول، توضیحات، وزن په ګرامو کې، مقدار، اسعار (اختیاري)، سرچینه او د حسابرسۍ ساحې.",
+                  "د راکړې ورکړې معلومات: ډول (ورکول، ترلاسه کول، پلورل، خرید، راستنول)، د پیرودونکي حواله، اسعار، اندازه، وزن (که وي)، د تبادلې جزیات، ګټه، توضیحات، نېټه او اصلي راکړې ورکړې یا بارکوډ ته تړاو. ټولې راکړې ورکړې جوړونکی او وروستی تازه کوونکی ساتي.",
+                  "د استعمال معلومات: د اپلیکیشن سره تعامل، د وسیلې معلومات او د غورځېدو راپورونه زموږ د خدمت د ښه کولو لپاره."
+                ]
+              },
+              {
+                title: "۲. موږ ستاسو معلومات څنګه کاروو",
+                items: [
+                  "د سازمان مالي مدیر خدمت چمتو کولو او ساتلو لپاره.",
+                  "ستاسو په سازمان کې د څو کاروونکو همکارۍ فعالولو لپاره (معلومات د ورته سازمان د غړو ترمنځ شریکېږي).",
+                  "د راپورونو، بیلانسونو او لیدونو تولید لپاره د هغو معلوماتو پراساس چې تاسو دننه کوئ.",
+                  "له تاسو سره د تازه‌ولو، امنیتي خبرتیاوو او ملاتړ په اړه د اړیکو لپاره.",
+                  "ستاسو د تجربې د ښه کولو او شخصي کولو لپاره.",
+                  "د معلوماتو د بشپړتیا او حسابرسۍ د ډاډ لپاره د createdBy/updatedBy ساحو له لارې.",
+                  "د ګډونونو د مدیریت، د پلان محدودیتونو (لکه د غړو اعظمي شمېر) د پلي کولو او ستاسو د ګډون حالت پراساس فیچرونو ته د لاسرسي کنټرول لپاره."
+                ]
+              },
+              {
+                title: "۳. د معلوماتو شریکول او افشا کول",
+                items: [
+                  "موږ ستاسو شخصي معلومات نه پلورو.",
+                  "معلومات یوازې ستاسو په سازمان کې (د غړو ترمنځ) د خدمت د اړتیا لپاره شریکېږي.",
+                  "موږ ممکن د تحلیلي موخو لپاره ناپیژندل شوي، ټول شوي احصایې شریکې کړو.",
+                  "موږ ممکن معلومات افشا کړو که چیرې قانون یې اړ کړي یا زموږ د قانوني حقونو د ساتنې لپاره."
+                ]
+              },
+              {
+                title: "۴. د معلوماتو امنیت",
+                items: [
+                  "موږ د لیږد په وخت کې کوډ کول (HTTPS) او د ذخیره کولو په وخت کې کوډ کول (د Firestore کوډ کول) کاروو.",
+                  "ستاسو معلوماتو ته لاسرسی یوازې ستاسو سازمان د تصدیق شویو کاروونکو پورې محدود دی.",
+                  "موږ د امنیت غوره کړنلارې پلي کوو، مګر هیڅ سیسټم ۱۰۰٪ خوندي نه دی."
+                ]
+              },
+              {
+                title: "۵. ستاسو حقونه",
+                items: [
+                  "تاسو کولی شئ خپل شخصي معلومات د خپل سازمان مدیر یا موږ سره په khusraw_n@yahoo.com اړیکه کې وګورئ، سم کړئ یا حذف کړئ.",
+                  "تاسو کولی شئ خپل معلومات صادر کړئ (د لارښوونې لپاره موږ سره اړیکه ونیسئ).",
+                  "تاسو کولی شئ هر وخت خپل رضایت بیرته واخلئ، مګر دا ممکن د خدمت فعالیت اغیزمن کړي."
+                ]
+              },
+              {
+                title: "۶. د ماشومانو خصوصیت",
+                items: [
+                  "زموږ خدمت د ۱۳ کلونو څخه کم عمر لرونکو لپاره نه دی. موږ په قصدي ډول د ماشومانو معلومات نه راټولوو."
+                ]
+              },
+              {
+                title: "۷. د دې پالیسي بدلونونه",
+                items: [
+                  "موږ ممکن دا پالیسي تازه کړو. موږ به تاسو ته د پام وړ بدلونونو په اړه د بریښنالیک یا په اپلیکیشن کې د خبرتیا له لارې خبر درکړو."
+                ]
+              },
+              {
+                title: "۸. موږ سره اړیکه",
+                items: [
+                  "که پوښتنې لرئ، زموږ سره په khusraw_n@yahoo.com یا د واتساپ له لارې په ۹۳۷۹۶۹۱۷۰۲۹+ اړیکه ونیسئ."
+                ]
+              }
+            ]
+          },
+          terms: {
+            title: "شرطونه او ضوابط",
+            sections: [
+              {
+                title: "۱. د شرطونو منل",
+                items: [
+                  "د سازمان مالي مدیر په کارولو سره، تاسو دا شرطونه منئ. که موافق نه یاست، مهرباني وکړئ خدمت ونه کاروئ."
+                ]
+              },
+              {
+                title: "۲. د خدمت توضیح",
+                items: [
+                  "د سازمان مالي مدیر د هغو سازمانونو لپاره د مالي تعقیب وسیله ده چې له سرو، زیوراتو، اسعارو او د پیرودونکو بیلانسونو سره کار کوي. دا مالکینو او غړو ته اجازه ورکوي چې راکړې ورکړې ثبت کړي، موجودي مدیریت کړي او شتمنۍ وڅاري. اپلیکیشن معلومات په ورېځ کې ذخیره کوي او په یوه سازمان کې څو کاروونکو ته لاسرسی وړاندې کوي. خدمت د نویو سازمانونو لپاره یوه میاشت وړیا ازمایښت شاملوي، وروسته له دې چې حساب محدود حالت ته ځي (یوازې د موجوده معلوماتو لوستلو لاسرسی، د لیکلو ډیری عملیات بندیږي) تر هغه چې تادیه شوی ګډون فعال شي."
+                ]
+              },
+              {
+                title: "۳. ګډونونه او تادیات",
+                items: [
+                  "د ازمایښت دورې وروسته، تاسو باید د ټولو فیچرونو کارولو ته دوام ورکولو لپاره د Pro یا Business پلان ګډون وکړئ.",
+                  "Pro پلان: د واحد کاروونکو یا کوچنیو ټیمونو لپاره ډیزاین شوی. تر [X] پورې غړي، د راکړې ورکړې بشپړ وړتیاوې، د موجودي مدیریت او راپور ورکول پکې شامل دي.",
+                  "Business پلان: د لویو سازمانونو لپاره. تر [Y] پورې غړي (یا نامحدود)، پرمختللي فیچرونه، لومړیتوب ملاتړ، او اضافي دودیز کولو اختیارونه پکې شامل دي.",
+                  "د ګډون فیسونه په میاشتنی (یا کلنی) توګه مخکې له مخکې بیل کیږي. تادیات د دریمې ډلې تادیاتو چمتو کونکو (لکه Stripe) لخوا په خوندي ډول پروسس کیږي. موږ ستاسو د تادیاتو جزیات نه ذخیره کوو.",
+                  "تاسو کولی شئ هر وخت د اپلیکیشن له لارې یا زموږ سره اړیکه نیولو سره خپل ګډون لغوه کړئ. د لغوه کولو وروسته، لاسرسی به د اوسني بیل کولو دورې تر پایه دوام وکړي، وروسته به حساب محدود حالت ته راستون شي.",
+                  "د خدمت د جزوي میاشتو لپاره، یا د لغوه کولو وروسته د نه کارول شوي وخت لپاره هیڅ ډول بیرته ورکړه یا کریډیټ به نه ورکول کیږي."
+                ]
+              },
+              {
+                title: "۴. وړیا ازمایښت او محدود حالت",
+                items: [
+                  "نوي سازمانونه د جوړېدو نیټې څخه یوه میاشت وړیا ازمایښت ترلاسه کوي. د ازمایښت په جریان کې، ټول فیچرونه په بشپړه توګه شتون لري.",
+                  "که چیرې د ازمایښت تر پایه پورې ګډون ونه پلورل شي، سازمان به په اتوماتيک ډول محدود حالت ته ولاړ شي. په محدود حالت کې، تاسو کولی شئ موجوده معلومات وګورئ مګر نشئ کولی هیڅ ریکارډ اضافه، سم یا حذف کړئ. تاسو نشئ کولی نوي غړي اضافه کړئ.",
+                  "محدود حالت تاسو ته اجازه درکوي خپل معلومات صادر کړئ یا د ګډون کولو پریکړه وکړئ. د حساب بیا فعالول یو فعال ګډون ته اړتیا لري."
+                ]
+              },
+              {
+                title: "۵. د کاروونکو حسابونه او سازمانونه",
+                items: [
+                  "د خدمت کارولو لپاره باید یو معتبر حساب ولرئ. تاسو د خپلو اسنادو د امنیت ساتلو مسؤل یاست.",
+                  "سازمانونه د مالکینو لخوا رامینځته کیږي. غړي د بلنې له لارې یا د ثبت او د مالک لخوا د اضافه کولو له لارې یوځای کیږي.",
+                  "د غړو لخوا داخل شوي معلومات د ورته سازمان ټولو غړو ته د لاسرسي وړ دي. مالکین اداري کنټرول لري (د مثال په توګه د غړو اضافه کول/لرې کول، د مالکیت لیږد، د ګډون مدیریت).",
+                  "د اجازه ورکړل شویو غړو شمېر ستاسو د ګډون پلان پورې اړه لري. د حد څخه تجاوز به د نویو غړو له یوځای کیدو مخه ونیسي."
+                ]
+              },
+              {
+                title: "۶. د منلو وړ استعمال",
+                items: [
+                  "تاسو موافق یاست چې د خدمت ناوړه ګټه ونه اخلئ (د مثال په توګه، د امنیت د ماتولو هڅه، زیان رسونکي محتوا پورته کول، د نورو حقونو څخه سرغړونه).",
+                  "تاسو د هغو معلوماتو د سمون مسؤل یاست چې تاسو دننه کوئ."
+                ]
+              },
+              {
+                title: "۷. فکري ملکیت",
+                items: [
+                  "اپلیکیشن، کوډ او ډیزاین یې د نظري ټیکنالوژي خدمت ملکیت دی. تاسو د خپلو سوداګریزو معلوماتو مالکیت ساتئ."
+                ]
+              },
+              {
+                title: "۸. ختمول",
+                items: [
+                  "که تاسو دا شرطونه تر پښو لاندې کړئ، موږ ممکن ستاسو لاسی وځنډوو یا ختم کړو. تاسو کولی شئ هر وخت خپل حساب حذف کړئ؛ معلومات ممکن د قانون له مخې وساتل شي.",
+                  "د هر دلیل لپاره د ختمولو وروسته، خدمت ته ستاسو لاسرسی به بند شي او ستاسو معلومات ممکن د یو معقول دورې وروسته حذف شي، مګر دا چې تاسو یې صادر کړي وي."
+                ]
+              },
+              {
+                title: "۹. د ضمانتونو ردول",
+                items: [
+                  "خدمت 'لکه څنګه چې دی' د هر ډول ضمانت پرته وړاندې کیږي. موږ دا تضمین نه کوو چې دا به له تېروتنو پرته یا بې بنسټه وي."
+                ]
+              },
+              {
+                title: "۱۰. د مسؤلیت محدودیت",
+                items: [
+                  "د قانون تر ټولو لوی اجازې پورې، موږ ستاسو د خدمت کارولو له امله د رامنځته شوي هر ډول غیر مستقیم، اتفاقي یا تبعي زیانونو لپاره مسؤل نه یو."
+                ]
+              },
+              {
+                title: "۱۱. حاکم قانون",
+                items: [
+                  "دا شرطونه د افغانستان د قوانینو تابع دي، پرته له دې چې د قانون د ټکر اصولو ته پام وکړي."
+                ]
+              },
+              {
+                title: "۱۲. د شرطونو بدلونونه",
+                items: [
+                  "موږ ممکن دا شرطونه تازه کړو. د بدلونونو وروسته کارولو ته دوام ورکول د منلو معنی لري."
+                ]
+              }
+            ]
+          }
+        }
+      };
+
+      const container = document.getElementById('mainContainer');
+      const contentArea = document.getElementById('contentArea');
+      const footerText = document.getElementById('footerText');
+      const mainTitle = document.getElementById('mainTitle');
+      const mainSubtitle = document.getElementById('mainSubtitle');
+      const langBtns = document.querySelectorAll('.lang-btn');
+
+      function renderContent(lang) {
+        const t = translations[lang];
+        if (!t) return;
+
+        mainTitle.textContent = t.mainTitle;
+        mainSubtitle.textContent = t.mainSubtitle;
+
+        let html = `
+          <div class="section">
+            <h2 class="section-title">${t.privacy.title}</h2>
+            <p style="margin-bottom: 1.5rem; color: #475569;">${t.privacy.intro}</p>
+        `;
+
+        t.privacy.sections.forEach(section => {
+          html += `
+            <div class="card">
+              <h3>${section.title}</h3>
+              <ul>
+          `;
+          section.items.forEach(item => {
+            html += `<li>${item}</li>`;
+          });
+          html += `</ul></div>`;
+        });
+
+        html += `</div><div class="section"><h2 class="section-title">${t.terms.title}</h2>`;
+
+        t.terms.sections.forEach(section => {
+          html += `
+            <div class="card">
+              <h3>${section.title}</h3>
+              <ul>
+          `;
+          section.items.forEach(item => {
+            html += `<li>${item}</li>`;
+          });
+          html += `</ul></div>`;
+        });
+
+        html += `</div>`;
+
+        // Contact card
+        html += `
+          <div class="contact-card">
+            <div class="contact-item">
+              <span>📧</span>
+              <a href="mailto:${t.contact.email}">${t.contact.email}</a>
+            </div>
+            <div class="contact-item">
+              <span>📞</span>
+              <a href="tel:${t.contact.phone.replace(/\s+/g, '')}">${t.contact.phone}</a>
+            </div>
+            <div class="contact-item">
+              <span>💬</span>
+              <a href="https://wa.me/${t.contact.whatsapp.replace(/\D/g, '')}">WhatsApp</a>
+            </div>
+          </div>
+        `;
+
+        html += `<div class="legal-note">⚠️ This document is a template. Please consult with a legal professional to ensure compliance with applicable laws.</div>`;
+
+        contentArea.innerHTML = html;
+
+        // Update footer with company and contact (always in English format)
+        footerText.innerHTML = `
+          <div>© 2025 Nazari Technology Service. All rights reserved.</div>
+          <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+            <a href="mailto:khusraw_n@yahoo.com" style="color: #fcd34d;">khusraw_n@yahoo.com</a> ·
+            <a href="tel:+93796917029" style="color: #fcd34d;">+93 796 917 029</a> (WhatsApp)
+          </div>
+        `;
+
+        if (lang === 'fa' || lang === 'ps') {
+          container.setAttribute('dir', 'rtl');
+        } else {
+          container.setAttribute('dir', 'ltr');
+        }
+
+        langBtns.forEach(btn => {
+          btn.classList.remove('active');
+          if (btn.dataset.lang === lang) {
+            btn.classList.add('active');
+          }
+        });
+      }
+
+      langBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          renderContent(e.target.dataset.lang);
+        });
+      });
+
+      renderContent('en');
+    })();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.3/Vazirmatn-font-face.css">
+<style>
+    html[dir="rtl"] body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+</style>
+</body>
+</html>
